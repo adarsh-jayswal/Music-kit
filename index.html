@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MuseKit — Virtual Instrument Studio</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts: Syne (display) + DM Mono (labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ╔═══════════════════════════════════╗
+       ║         TOP HEADER BAR           ║
+       ╚═══════════════════════════════════╝ -->
+  <header class="app-header">
+    <div class="logo">
+      <span class="logo-icon">◈</span>
+      <span class="logo-text">MuseKit</span>
+    </div>
+
+    <!-- Instrument selector tabs -->
+    <nav class="instrument-tabs" role="tablist" aria-label="Select instrument">
+      <button class="tab-btn active" data-instrument="piano" role="tab" aria-selected="true">
+        <span class="tab-icon">🎹</span> Piano
+      </button>
+      <button class="tab-btn" data-instrument="guitar" role="tab" aria-selected="false">
+        <span class="tab-icon">🎸</span> Guitar
+      </button>
+      <button class="tab-btn" data-instrument="drums" role="tab" aria-selected="false">
+        <span class="tab-icon">🥁</span> Drums
+      </button>
+    </nav>
+
+    <!-- Controls: volume + theme toggle -->
+    <div class="header-controls">
+      <label class="volume-wrap" aria-label="Volume">
+        <span class="vol-icon">♪</span>
+        <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.7" />
+        <span class="vol-value" id="volDisplay">70%</span>
+      </label>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode">
+        <span class="theme-icon">☀</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ╔═══════════════════════════════════╗
+       ║         MAIN STAGE AREA          ║
+       ╚═══════════════════════════════════╝ -->
+  <main class="stage">
+
+    <!-- Waveform visualizer bar -->
+    <div class="visualizer-bar" id="visualizerBar" aria-hidden="true">
+      <!-- 32 bars injected by JS -->
+    </div>
+
+    <!-- ── PIANO PANEL ── -->
+    <section class="instrument-panel" id="piano-panel" data-panel="piano">
+      <div class="panel-header">
+        <h2>Grand Piano</h2>
+        <p class="shortcut-hint">Use keyboard keys shown on each key</p>
+      </div>
+
+      <!-- Piano keyboard container; keys are built by JS -->
+      <div class="piano-wrap">
+        <div class="piano" id="pianoKeys" role="group" aria-label="Piano keyboard"></div>
+      </div>
+    </section>
+
+    <!-- ── GUITAR PANEL ── -->
+    <section class="instrument-panel hidden" id="guitar-panel" data-panel="guitar">
+      <div class="panel-header">
+        <h2>Acoustic Guitar</h2>
+        <p class="shortcut-hint">Click strings or press 1-6 to strum</p>
+      </div>
+      <div class="guitar-wrap">
+        <div class="guitar-body" id="guitarStrings" role="group" aria-label="Guitar strings">
+          <!-- Strings injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ── DRUMS PANEL ── -->
+    <section class="instrument-panel hidden" id="drums-panel" data-panel="drums">
+      <div class="panel-header">
+        <h2>Drum Kit</h2>
+        <p class="shortcut-hint">Click pads or press keys shown on each pad</p>
+      </div>
+      <div class="drum-kit" id="drumPads" role="group" aria-label="Drum pads">
+        <!-- Drum pads injected by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ╔═══════════════════════════════════╗
+       ║         RECORD / PLAYBACK        ║
+       ╚═══════════════════════════════════╝ -->
+  <footer class="transport-bar">
+    <div class="transport-left">
+      <button class="transport-btn" id="recordBtn" aria-label="Start recording">
+        <span class="rec-dot"></span> Record
+      </button>
+      <button class="transport-btn" id="playBtn" disabled aria-label="Play recording">
+        ▶ Play
+      </button>
+      <button class="transport-btn secondary" id="clearBtn" disabled aria-label="Clear recording">
+        ✕ Clear
+      </button>
+    </div>
+    <div class="transport-center">
+      <span class="rec-status" id="recStatus">Ready</span>
+      <span class="rec-timer" id="recTimer">0:00</span>
+    </div>
+    <div class="transport-right">
+      <span class="note-count" id="noteCount">0 notes</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
